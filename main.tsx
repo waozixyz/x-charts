@@ -1,5 +1,11 @@
 import { BarChart } from "ziran/charts/x-charts";
 import { component, createRoot, useState } from "ziran/react";
+/* The charts take their surface, divider and text colors from these tokens.
+ * The dark edition flips this one constant. */
+const dark = false;
+const tokens = dark
+  ? "color:#e6e6e6;--mui-text:#e6e6e6;--mui-surface:#1e1e1e;--mui-divider:#6c6c6c"
+  : "color:#17212b;--mui-text:#17212b;--mui-surface:#ffffff;--mui-divider:#c4cdd5";
 
 const names = ["One", "Two", "Three"];
 const long =
@@ -79,7 +85,7 @@ const Cases = component(() => <div>{caseRows}</div>);
 const App = component(() => {
   const [page, setPage] = useState("cases");
   return (
-    <main>
+    <main style={tokens}>
       <div style="display:flex;gap:8px;padding:8px">
         <button onClick={() => setPage("cases")}>Cases</button>
         <button onClick={() => setPage("sheet")}>24 charts</button>
@@ -92,7 +98,7 @@ const App = component(() => {
 const render = createRoot(App);
 
 export default (
-  <window title="X charts" w={411} h={891} bg="#ffffff">
+  <window title="X charts" w={411} h={891} bg={dark ? "#1e1e1e" : "#ffffff"}>
     {render()}
   </window>
 );
